@@ -18,16 +18,26 @@ Assignment brief: [project-description.md](docs/project-description.md)
 
 ## Status
 
-Everything except the calendar works:
+Everything but the frontend works.
 
 ```bash
-python3 -W ignore src/main.py         # both students, expected utility, the pick
-python3 -W ignore src/bayes_net.py    # structure + CPTs
-python3 -W ignore src/inference.py    # P(Success, Stress) for two students
+python3 -W ignore scenarios/run_scenarios.py    # all five scenarios, side by side
+python3 -W ignore src/bayes_net.py              # structure + CPTs
+python3 -W ignore src/inference.py              # P(Success, Stress) for two students
 ```
 
-`-W ignore` hides an unrelated pgmpy warning. The calendar and the scenario
-files are still stubs — see the plan below.
+The planner itself takes a scenario, an exam date, and whether to write:
+
+```bash
+python3 -W ignore src/main.py advanced                              # decision only
+python3 -W ignore src/main.py advanced --exam 2026-12-13            # + the event it would add
+python3 -W ignore src/main.py advanced --exam 2026-12-13 --write    # + actually add it
+```
+
+The exam date sets the `Days` state, so it can change the answer: that student
+rests when the exam is two weeks out and does a light review when it's
+tomorrow. Scenarios are `struggling`, `average`, `advanced`, `difficulty-hard`
+and `difficulty-easy`. `-W ignore` hides an unrelated pgmpy warning.
 
 ## Layout
 
@@ -68,11 +78,19 @@ pip install -r requirements.txt
 Not in the repo — `credentials.json` and `token.json` are gitignored.
 
 1. In the [Google Cloud Console](https://console.cloud.google.com/), make a
-   project and enable the **Google Calendar API**.
-2. Create an OAuth client ID of type *Desktop app* and download the JSON.
-3. Save it in the repo root as `credentials.json`.
-4. First run opens a browser to grant access; the token caches as
-   `token.json`.
+   project.
+2. **APIs & Services → Library → Google Calendar API → Enable.** Skip this and
+   every call fails with `403 accessNotConfigured`.
+3. **OAuth consent screen → Audience → Test users →** add your own address.
+   Skip this and sign-in fails with `403 access_denied`.
+4. **Credentials → OAuth client ID → Desktop app.** Download it and save it in
+   the repo root as `credentials.json`.
+5. First run opens a browser. Click past the "Google hasn't verified this app"
+   warning — that's expected for a personal desktop client. The token caches
+   as `token.json`.
+
+While the consent screen is in testing mode Google expires that token after 7
+days. Delete `token.json` and run again.
 
 ## Plan
 
