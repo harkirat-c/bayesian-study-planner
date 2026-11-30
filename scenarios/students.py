@@ -31,13 +31,13 @@ STUDENTS = {
         "Mastery": "high",
         "Days": "far",
     },
-    "difficulty only, hard": {
+    "difficulty-hard": {
         "D1": "hard",
         "D2": "hard",
         "D3": "hard",
         "Days": "far",
     },
-    "difficulty only, easy": {
+    "difficulty-easy": {
         "D1": "easy",
         "D2": "easy",
         "D3": "easy",
