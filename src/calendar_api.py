@@ -2,9 +2,10 @@
 
 Maps an exam date to the Days state, and turns a chosen action into a calendar
 event: a study block of the right length, or an all-day marker for a rest day.
-Every event is tagged so planner events stay identifiable. Events are only ever
-inserted, never deleted, and add_event() stays in dry-run mode unless told
-otherwise.
+Study blocks start at 9am (intense) or 6pm (light), or at the next half hour if
+that time has already gone - never in the past. Every event is tagged so planner
+events stay identifiable. Events are only ever inserted, never deleted, and
+add_event() stays in dry-run mode unless told otherwise.
 
 The Google libraries are imported inside build_service() so the decision layer
 and the frontend still run without them installed and without credentials.
@@ -47,6 +48,9 @@ def event_for(action, exam_date, day=None):
 
     summary, hour, hours = BLOCKS[action]
     start = datetime.combine(day, time(hour)).astimezone()
+    now = datetime.now().astimezone()
+    if start < now:
+        start = (now + timedelta(minutes=30 - now.minute % 30)).replace(second=0, microsecond=0)
     return {
         "summary": summary,
         "start": {"dateTime": start.isoformat()},
