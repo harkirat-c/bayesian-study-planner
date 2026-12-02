@@ -86,7 +86,9 @@ if mastery != "unobserved":
     evidence["Mastery"] = mastery
 
 best, scores = decide(model(), evidence, utility_table(k))
-joint = query(model(), {**evidence, "Action": best})
+joints = {a: query(model(), {**evidence, "Action": a}) for a in ACTIONS}
+p_pass = {a: sum(j.get_value(Success="pass", Stress=t) for t in ("low", "med", "high")) for a, j in joints.items()}
+p_high = {a: sum(j.get_value(Success=s, Stress="high") for s in ("fail", "pass")) for a, j in joints.items()}
 
 st.header("Today's plan")
 st.success(f"**{best}** - {ACTIONS[best]}")
@@ -94,30 +96,32 @@ st.success(f"**{best}** - {ACTIONS[best]}")
 second = max((eu, action) for action, eu in scores.items() if action != best)
 st.caption(f"Best expected utility, {scores[best] - second[0]:.2f} ahead of {second[1]}.")
 
+if k != 1.0:
+    default_best, _ = decide(model(), evidence)
+    note = f"Stress tolerance is set to {k:.2f}, not the default 1.00."
+    if default_best != best:
+        note += f" At 1.00 the pick would be {default_best}."
+    st.info(note)
+
 st.header("Why")
-st.write("Every action is scored by its expected utility. Highest wins.")
+st.write("Each action trades the chance of passing against the chance of being stressed. Expected utility prices that trade, and the highest wins.")
 st.table(
     pd.DataFrame(
         {
+            "chance of passing": [f"{p_pass[a]:.0%}" for a in ACTIONS],
+            "chance of high stress": [f"{p_high[a]:.0%}" for a in ACTIONS],
             "expected utility": [f"{scores[a]:.2f}" for a in ACTIONS],
-            "": ["  <- picked" if a == best else "" for a in ACTIONS],
+            "": ["<- picked" if a == best else "" for a in ACTIONS],
         },
         index=list(ACTIONS),
     )
 )
 
 st.header("What the model expects")
-st.write(f"If the student follows the **{best}** plan:")
-
-p_pass = sum(joint.get_value(Success="pass", Stress=t) for t in ("low", "med", "high"))
-p_stress = sum(joint.get_value(Success=s, Stress="high") for s in ("fail", "pass"))
-left, right = st.columns(2)
-left.metric("Chance of passing", f"{p_pass:.0%}")
-right.metric("Chance of high stress", f"{p_stress:.0%}")
-
+st.write(f"The six outcomes under the **{best}** plan. This is exactly what the utility function scores:")
 st.table(
     pd.DataFrame(
-        [[f"{joint.get_value(Success=s, Stress=t):.4f}" for t in ("low", "med", "high")] for s in ("fail", "pass")],
+        [[f"{joints[best].get_value(Success=s, Stress=t):.4f}" for t in ("low", "med", "high")] for s in ("fail", "pass")],
         index=["fail", "pass"],
         columns=["stress low", "stress med", "stress high"],
     )
