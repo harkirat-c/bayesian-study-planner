@@ -1,0 +1,104 @@
+<!doctype html>
+<meta charset="utf-8">
+<title>Network structure</title>
+<style>
+  body {
+    margin: 0;
+    background: #ffffff;
+    color: #0f172a;
+    font: 16px/1.5 -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    min-height: 100vh;
+    padding: 32px 24px;
+    box-sizing: border-box;
+  }
+  h1 { font-size: 24px; margin: 0 0 4px; font-weight: 650; }
+  p.sub { margin: 0 0 24px; color: #52637a; font-size: 15px; }
+  svg { width: 100%; max-width: 1000px; height: auto; }
+  .legend { display: flex; gap: 28px; margin-top: 24px; flex-wrap: wrap; justify-content: center; font-size: 14px; }
+  .legend span { display: flex; align-items: center; gap: 8px; color: #334155; }
+  .swatch { width: 15px; height: 15px; border-radius: 4px; border: 2px solid; }
+  .note { margin-top: 18px; color: #52637a; font-size: 14px; text-align: center; max-width: 640px; }
+  text { font-family: inherit; }
+  .name { font-size: 19px; font-weight: 600; }
+  .states { font-size: 12.5px; fill: #52637a; }
+</style>
+<h1>Bayesian study planner &mdash; network structure</h1>
+<p class="sub">9 variables, 9 edges</p>
+
+<svg viewBox="0 0 1000 575" role="img" aria-label="Directed acyclic graph of the study planner network">
+  <defs>
+    <marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#64748b"/>
+    </marker>
+  </defs>
+
+  <g stroke="#64748b" stroke-width="2" marker-end="url(#a)" fill="none">
+    <line x1="110" y1="89" x2="243" y2="178"/>
+    <line x1="250" y1="89" x2="250" y2="178"/>
+    <line x1="390" y1="89" x2="257" y2="178"/>
+    <line x1="250" y1="239" x2="424" y2="328"/>
+    <line x1="640" y1="89" x2="437" y2="328"/>
+    <line x1="640" y1="89" x2="755" y2="328"/>
+    <line x1="870" y1="89" x2="765" y2="328"/>
+    <line x1="430" y1="389" x2="589" y2="478"/>
+    <line x1="760" y1="389" x2="601" y2="478"/>
+  </g>
+
+  <g>
+    <!-- chance nodes -->
+    <g fill="#f1f5f9" stroke="#94a3b8" stroke-width="2">
+      <rect x="45"  y="31"  width="130" height="58" rx="12"/>
+      <rect x="185" y="31"  width="130" height="58" rx="12"/>
+      <rect x="325" y="31"  width="130" height="58" rx="12"/>
+      <rect x="805" y="31"  width="130" height="58" rx="12"/>
+      <rect x="185" y="181" width="130" height="58" rx="12"/>
+      <rect x="365" y="331" width="130" height="58" rx="12"/>
+    </g>
+    <!-- decision node: square corners, by convention -->
+    <rect x="575" y="31" width="130" height="58" rx="2" fill="#fef3c7" stroke="#d97706" stroke-width="2.5"/>
+    <!-- query nodes -->
+    <g fill="#e0e7ff" stroke="#4f46e5" stroke-width="2.5">
+      <rect x="695" y="331" width="130" height="58" rx="12"/>
+      <rect x="530" y="481" width="130" height="58" rx="12"/>
+    </g>
+  </g>
+
+  <g text-anchor="middle">
+    <text class="name" x="110" y="56">D1</text>
+    <text class="states" x="110" y="74">easy &middot; hard</text>
+    <text class="name" x="250" y="56">D2</text>
+    <text class="states" x="250" y="74">easy &middot; hard</text>
+    <text class="name" x="390" y="56">D3</text>
+    <text class="states" x="390" y="74">easy &middot; hard</text>
+
+    <text class="name" x="640" y="56">Action</text>
+    <text class="states" x="640" y="74">intense &middot; light &middot; rest</text>
+
+    <text class="name" x="870" y="56">Days</text>
+    <text class="states" x="870" y="74">imminent &middot; near &middot; far</text>
+
+    <text class="name" x="250" y="206">Mastery</text>
+    <text class="states" x="250" y="224">low &middot; med &middot; high</text>
+
+    <text class="name" x="430" y="356">Prep</text>
+    <text class="states" x="430" y="374">low &middot; med &middot; high</text>
+
+    <text class="name" x="760" y="356">Stress</text>
+    <text class="states" x="760" y="374">low &middot; med &middot; high</text>
+
+    <text class="name" x="595" y="506">Success</text>
+    <text class="states" x="595" y="524">fail &middot; pass</text>
+  </g>
+</svg>
+
+<div class="legend">
+  <span><i class="swatch" style="background:#fef3c7;border-color:#d97706;border-radius:2px"></i> Decision &mdash; set as evidence, one query per action</span>
+  <span><i class="swatch" style="background:#e0e7ff;border-color:#4f46e5"></i> Queried jointly &mdash; the utility function&rsquo;s two arguments</span>
+  <span><i class="swatch" style="background:#f1f5f9;border-color:#94a3b8"></i> Chance</span>
+</div>
+
+<p class="note">Mastery can be observed directly, or left unobserved and inferred from the three concept difficulties.</p>

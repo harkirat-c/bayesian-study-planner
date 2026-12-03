@@ -39,9 +39,22 @@ rests when the exam is two weeks out and does a light review when it's
 tomorrow. Scenarios are `struggling`, `average`, `advanced`, `difficulty-hard`
 and `difficulty-easy`. `-W ignore` hides an unrelated pgmpy warning.
 
+## Demo
+
+```bash
+streamlit run app.py
+```
+
+The sidebar sets the evidence. The preset dropdown loads the five scenarios
+from `scenarios/students.py`, and you can still adjust them afterwards. The
+stress slider scales how hard stress is punished: the struggling student
+switches from intense study to light review at about `k = 1.45`. The calendar
+button is dry-run by default — untick the box to write for real.
+
 ## Layout
 
 ```
+app.py              streamlit demo
 src/
   bayes_net.py      network + handcrafted CPTs
   inference.py      Variable Elimination query

@@ -10,11 +10,11 @@ from inference import query
 from utility import UTILITY
 
 
-def expected_utility(model, evidence, action):
+def expected_utility(model, evidence, action, utility=UTILITY):
     joint = query(model, {**evidence, "Action": action})
-    return sum(joint.get_value(Success=s, Stress=t) * u for (s, t), u in UTILITY.items())
+    return sum(joint.get_value(Success=s, Stress=t) * u for (s, t), u in utility.items())
 
 
-def decide(model, evidence):
-    scores = {action: expected_utility(model, evidence, action) for action in ACTIONS}
+def decide(model, evidence, utility=UTILITY):
+    scores = {action: expected_utility(model, evidence, action, utility) for action in ACTIONS}
     return max(scores, key=scores.get), scores
