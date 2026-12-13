@@ -8,9 +8,9 @@ For one student on one day, assuming they take action *a*:
 P(Success, Stress | D1, D2, D3, Mastery, Days, Action = a)
 ```
 
-Six numbers. Week 10 defines `U(Success, Stress)`, Week 11 takes its
-expectation to get the expected utility of each action and picks the best one.
-Inference doesn't decide anything — it just says what happens.
+Six numbers. `U(Success, Stress)` scores them, and taking the expectation
+gives the expected utility of each action. Inference doesn't decide anything —
+it just says what happens.
 
 ## Query variables
 
@@ -38,11 +38,12 @@ passing *while* stressed, which is the combination the utility is meant to
 punish. The network says `P(pass | Stress=high) = 0.683` against
 `P(pass) = 0.744`. So `query()` returns pgmpy's joint factor untouched.
 
-Week 11 measured what that's worth once there was a utility function to feed.
-With the table in [utility-and-actions.md](utility-and-actions.md), using the
-product of the marginals instead shifts EU by at most 0.249 and picks the same
-action for both students. The joint is still the right input and it's free,
-but the dependence here is too weak to change a decision.
+Measured against the table in
+[utility-and-actions.md](utility-and-actions.md), using the product of the
+marginals instead shifts EU by at most 0.273 — worst on the average student's
+`rest` — and picks the same action in all five scenarios. The joint is still
+the right input and it's free, but the dependence here is too weak to change a
+decision. [testing.md](testing.md) covers the measurement.
 
 ## Evidence
 
@@ -74,24 +75,24 @@ hard — and the scenarios still separate (struggling 0.556 / 0.481 / 0.334 for
 intense / light / rest, advanced 0.703 / 0.761 / 0.724), with the same best
 action each.
 
-The brief wants different difficulties to produce different actions, so Week
-12's scenarios should leave `Mastery` out and let it be inferred.
+The brief wants different difficulties to produce different actions, so the
+`difficulty-hard` and `difficulty-easy` scenarios leave `Mastery` out and let
+it be inferred.
 
 ### `Stress` can't be evidence
 
 pgmpy rejects it outright — same variable in `variables` and `evidence` raises
 `ValueError`. And it wouldn't help: observing stress blocks `Action → Stress`,
 so stress is the same under all three actions, `intense` wins `P(pass)` by
-construction, and no utility weighting can prefer a lighter day. The
-`burnt_out_student` in [scenarios/students.py](../scenarios/students.py) needs
-a different setup — high mastery with an imminent exam, say, where `rest` is
-already the calm option.
+construction, and no utility weighting can prefer a lighter day. Modelling a
+burnt-out student needs a different setup — high mastery with an imminent exam,
+say, where `rest` is already the calm option.
 
 ### `Action` as an intervention
 
 `Action` is a root with no parents, so conditioning on it is the same as
 intervening: `P(… | Action = a)` equals `P(… | do(Action = a))`. Keeping it in
-the network rather than as a function argument means Week 11 loops over
+the network rather than as a function argument means `decide()` loops over
 evidence values instead of three code paths.
 
 ## Algorithm

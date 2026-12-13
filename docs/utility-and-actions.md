@@ -12,8 +12,9 @@ Three, named exactly like the `Action` states in the network. Code:
 | Rest day | `rest` | clear the calendar |
 
 The keys are the evidence values, so taking an action is just setting
-`Action=<key>` and running inference again. Week 12 turns the winner into a
-calendar event.
+`Action=<key>` and running inference again.
+[src/calendar_api.py](../src/calendar_api.py) turns the winner into a calendar
+event.
 
 ## Utility function
 
@@ -76,14 +77,22 @@ points.
 
 ### Results
 
-| Student | `intense` | `light` | `rest` | picks |
+| Scenario | `intense` | `light` | `rest` | picks |
 | --- | --- | --- | --- | --- |
 | struggling | **34.72** | 32.41 | 9.38 | `intense`, +2.31 |
+| average | 56.15 | **62.97** | 50.48 | `light`, +6.82 |
 | advanced | 55.54 | 78.87 | **81.16** | `rest`, +2.29 |
+| difficulty-hard | 36.95 | **53.88** | 51.90 | `light`, +1.98 |
+| difficulty-easy | 51.95 | 73.59 | **74.41** | `rest`, +0.82 |
 
 ```bash
-python3 -W ignore src/main.py
+python3 -W ignore scenarios/run_scenarios.py
 ```
+
+The first three cover all three actions. The last two leave `Mastery`
+unobserved, so difficulty alone decides - which is what the brief asks for.
+[inference-task.md](inference-task.md) explains why they have to be set up that
+way.
 
 Why they split:
 
@@ -94,14 +103,14 @@ Why they split:
   barely moves their preparedness but burns them out, so the model takes the
   calm instead.
 
-Both margins are about 2.3 points, on a scale where the three actions span 25
-to 70 points. The runner-up is close in each case — see below.
+Margins are thin: about 2.3 points for both of these, and only 0.82 for
+`difficulty-easy`, on a scale where the three actions span 25 to 70 points. The
+runner-up is close in almost every case — see below.
 
 ## Sensitivity
 
-The margins are about 2.3 points, so it matters how far the weights can move
-before the answer changes. Two knobs, both measured against the committed
-table.
+The margins are thin, so it matters how far the weights can move before the
+answer changes. Two knobs, both measured against the committed table.
 
 **Stress weight.** Scale every stress penalty by `k`, where `k = 1` is the
 committed table:
@@ -135,8 +144,8 @@ the weights.
 [inference-task.md](inference-task.md) queries `Success` and `Stress` jointly
 because they're dependent, and the utility table above is non-separable. Both
 still true. The measured effect, though, is small: computing EU from the
-product of the marginals instead shifts it by at most **0.249**, against
-margins of about 2.3, and picks the same action for both students.
+product of the marginals instead shifts it by at most **0.273**, against
+margins of about 2.3, and picks the same action in all five scenarios.
 
 The joint is still the right input and it's free, since `query()` returns it
 anyway. The dependence here is just too weak to change the answer.

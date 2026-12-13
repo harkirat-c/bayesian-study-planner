@@ -69,8 +69,8 @@ A few worth spelling out:
 
 ## What testing caught
 
-The docs claimed using the marginals instead of the joint shifts expected
-utility by at most 0.249. True when it was measured, but only two scenarios
-existed then. Across all five the worst case is **0.273**, on the average
-student's `rest`. No decision changes, so the conclusion stands - the number
-didn't. The bound in the test is 0.3.
+The docs used to claim that using the marginals instead of the joint shifts
+expected utility by at most 0.249. True when it was measured, but only two
+scenarios existed then. Across all five the worst case is **0.273**, on the
+average student's `rest`. No decision changes, so the conclusion stood - the
+number didn't. Both docs now say 0.273, and the bound in the test is 0.3.
