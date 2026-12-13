@@ -9,6 +9,7 @@ action. A utility function trades those off, and the action with the best
 expected utility wins. Struggling and advanced students get different answers.
 
 Assignment brief: [project-description.md](docs/project-description.md).
+Write-up: [REPORT.md](REPORT.md).
 
 ## Status
 
@@ -24,7 +25,7 @@ scenarios reproduce their documented results. 54 tests pass.
 | 11-12 | Google Calendar integration | yes | [src/calendar_api.py](src/calendar_api.py) | `python3 -W ignore src/calendar_api.py` |
 | 12 | Student scenario simulations | yes | [scenarios/](scenarios) | `python3 -W ignore scenarios/run_scenarios.py` |
 | 13 | Presentation video | yes | submitted separately | - |
-| 14 | Cleanup, tests, write-up | yes | [tests/](tests) | `python3 -m pytest tests/ -q -W ignore` |
+| 14 | Cleanup, tests, write-up | yes | [tests/](tests), [REPORT.md](REPORT.md) | `python3 -m pytest tests/ -q -W ignore` |
 
 Two things beyond the plan: a Streamlit frontend ([app.py](app.py)) and a
 network diagram ([docs/network.html](docs/network.html)).
@@ -121,6 +122,7 @@ button is dry-run by default - untick the box to write for real.
 
 ```
 app.py              streamlit demo
+REPORT.md           the write-up
 src/
   bayes_net.py      network + handcrafted CPTs
   inference.py      Variable Elimination query
